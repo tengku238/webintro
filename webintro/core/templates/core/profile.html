@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body text-center">
+                <img src="https://ui-avatars.com/api/?name={{ profile_user.username }}&background=0D6EFD&color=fff&size=128" class="rounded-circle mb-3" alt="Avatar">
+                <h3>{{ profile_user.username }}</h3>
+                <p class="text-muted">{{ profile_user.email }}</p>
+                <div class="d-grid gap-2">
+                    {% if user == profile_user %}
+                        <a href="{% url 'create_post' %}" class="btn btn-outline-primary">Buat Postingan Baru</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <h4 class="mb-3">Riwayat Postingan</h4>
+        {% for post in posts %}
+        <div class="card mb-3 shadow-sm">
+            {% if post.image %}
+                <img src="{{ post.image.url }}" class="card-img-top" style="max-height: 400px; object-fit: cover;" alt="Post Image">
+            {% endif %}
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <small class="text-muted fw-bold">@{{ post.user.username }}</small>
+                    <small class="text-muted">{{ post.created_at|date:"d M Y" }}</small>
+                </div>
+                <p class="card-text fs-5">{{ post.text_content }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="alert alert-info">Belum ada postingan.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
